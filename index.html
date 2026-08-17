@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlowTask — Smart Task Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="grid"></div>
+    </div>
+
+    <main class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="brand">
+                <div class="logo">✓</div>
+
+                <div>
+                    <h1>FlowTask</h1>
+                    <p>Smart task management</p>
+                </div>
+            </div>
+
+            <div class="date-box">
+                <span id="currentDay">Today</span>
+                <strong id="currentDate"></strong>
+            </div>
+        </header>
+
+
+        <!-- STATS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div>
+                    <span>Total Tasks</span>
+                    <strong id="totalTasks">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon active-icon">⚡</div>
+                <div>
+                    <span>Active</span>
+                    <strong id="activeTasks">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon completed-icon">✓</div>
+                <div>
+                    <span>Completed</span>
+                    <strong id="completedTasks">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+        <section class="progress-card">
+
+            <div class="progress-header">
+                <div>
+                    <span>Daily Progress</span>
+                    <strong id="progressText">0%</strong>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ADD TASK -->
+        <section class="task-input-card">
+
+            <form id="taskForm">
+
+                <div class="input-wrapper">
+                    <span class="input-icon">✦</span>
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What needs to be done?"
+                        autocomplete="off"
+                        maxlength="120"
+                    >
+
+                    <span class="char-count" id="charCount">0/120</span>
+                </div>
+
+                <button class="add-btn" type="submit">
+                    <span>+</span>
+                    Add Task
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- FILTER -->
+        <section class="toolbar">
+
+            <div class="filters">
+
+                <button class="filter active" data-filter="all">
+                    All
+                    <span id="allCount">0</span>
+                </button>
+
+                <button class="filter" data-filter="active">
+                    Active
+                    <span id="activeCount">0</span>
+                </button>
+
+                <button class="filter" data-filter="completed">
+                    Completed
+                    <span id="completedCount">0</span>
+                </button>
+
+            </div>
+
+            <button class="clear-btn" id="clearCompleted">
+                Clear completed
+            </button>
+
+        </section>
+
+
+        <!-- TASK LIST -->
+        <section class="tasks-section">
+
+            <div id="taskList" class="task-list"></div>
+
+            <div id="emptyState" class="empty-state">
+
+                <div class="empty-icon">✦</div>
+
+                <h2>No tasks here</h2>
+
+                <p>
+                    Add your first task and start getting things done.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">Task added</span>
+    </div>
+
+
+    <!-- EDIT MODAL -->
+    <div class="modal" id="editModal">
+
+        <div class="modal-box">
+
+            <button class="close-modal" id="closeModal">×</button>
+
+            <div class="modal-icon">✎</div>
+
+            <h2>Edit Task</h2>
+            <p>Update your task below.</p>
+
+            <input
+                type="text"
+                id="editInput"
+                maxlength="120"
+            >
+
+            <div class="modal-actions">
+                <button class="cancel-btn" id="cancelEdit">
+                    Cancel
+                </button>
+
+                <button class="save-btn" id="saveEdit">
+                    Save Changes
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
